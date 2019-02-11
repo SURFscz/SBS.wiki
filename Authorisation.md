@@ -1,5 +1,15 @@
 The table below depicts the authorisation of the server API. Super-users are implicitly granted access to all endpoints. For all endpoints other than those whitelisted a user must be logged in. 
 
+<table>
+  <tr>
+    <td>One</td>
+    <td>Two</td>
+  </tr>
+  <tr>
+    <td colspan="2">Three</td>
+  </tr>
+</table>
+
 | Endpoint | Method | Allowed | Note |
 | --- | --- | --- | --- |
 | /health | `GET` | Whitelisted | returns `{"status":"UP"}` |
