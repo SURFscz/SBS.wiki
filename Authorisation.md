@@ -2,8 +2,8 @@ The table below depicts the authorisation of the server API. Super-users are imp
 
 <table>
   <tr>
-    <td>One</td>
-    <td>Two</td>
+    <td>`One`</td>
+    <td>`Two`</td>
   </tr>
   <tr>
     <td colspan="2">Three</td>
