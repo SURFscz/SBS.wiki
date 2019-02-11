@@ -2,11 +2,11 @@ The table below depicts the authorisation of the server API. Super-users are imp
 
 | Endpoint | Method | Allowed | Note |
 | --- | --- | --- | --- |
-| Miscellaneous |
+| **Miscellaneous** |
 | /health | `GET` | Whitelisted | returns `{"status":"UP"}` |
 | /config | `GET` | Whitelisted |  |
 | /api/users/me | `GET` | Whitelisted | if not logged in returns `{"admin":false,"guest":true,"uid":"anonymous"}` 
-| Collaboration |
+| **Collaboration** |
 | /api/collaborations/find_by_name | `GET` | Whitelisted | Only returns `[id,name]` |
 | /api/collaborations/name_exists | `GET` | Valid user | |
 | /api/collaborations/search | `GET` | Super user | |
@@ -19,11 +19,11 @@ The table below depicts the authorisation of the server API. Super-users are imp
 | /api/collaborations/ | `POST` | Organisation admin ||
 | /api/collaborations/ | `PUT` | Collaboration admin | No child cascade |
 | /api/collaborations/<id> | `DELETE` | Organisation admin | |
-| CollaborationMembership |
+| **CollaborationMembership** |
 | /api/collaboration_memberships/<collaboration_id>/<user_id> | `DELETE` | Collaboration admin | |
 | /api/collaboration_memberships/ | `PUT` | Collaboration admin | |
 | /api/collaboration_memberships/ | `GET` | Collaboration member | Only my memberships |
-| Service |
+| **Service** |
 | /api/services/search | `GET` | Super user| |
 | /api/services/name_exists | `GET` | Super user| |
 | /api/services/entity_id_exists | `GET` | Super user| |
@@ -31,4 +31,8 @@ The table below depicts the authorisation of the server API. Super-users are imp
 | /api/services/| `POST` | Super user| |
 | /api/services/| `PUT` | Super user| |
 | /api/services/| `DELETE` | Super user| |
-
+| **User** |
+| /api/users/search | `GET` | Super user| |
+| /api/users/refresh | `GET` | Organisation admin| |
+| /api/users/other | `GET` | Super user| |
+| /api/users/error | `POST` | Valid user| |
