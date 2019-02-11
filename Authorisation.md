@@ -3,7 +3,8 @@ The table below depicts the authorisation of the server API. Super-users are imp
 | Endpoint | Method | Allowed | Note |
 | --- | --- | --- | --- |
 | /health | `GET` | Whitelisted | returns `{"status":"UP"}` |
-| /config | `GET` | Whitelisted | returns `{"base_url":"http://localhost:3000","local":true}` |
+| /config | `GET` | Whitelisted |  |
+| returns `{"base_url":"http://localhost:3000","local":true}` |
 | /api/users/me | `GET` | Whitelisted | if not logged in returns `{"admin":false,"guest":true,"uid":"anonymous"}` | | | |
 | api/collaborations/find_by_name | `GET` | Whitelisted | Only returns `[id,name]` |
 | /api/collaborations/name_exists | `GET` | Valid user | |
