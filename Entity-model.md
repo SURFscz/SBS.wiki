@@ -1,0 +1,1 @@
+![Entity model](https://github.com/SURFscz/SBS/wiki/images/SBS_data_model_v0.0.4.jpg)
