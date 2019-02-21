@@ -17,8 +17,8 @@ api = "users"
 query = "attribute_aggregation"
 payload = { 'edu_person_principal_name': 'urn:john' }
 
-print("api: {}\nquery: {}\nparams: {}\n".format(api, query, payload))
+print(f"api: {api}\nquery: {query}\nparams: {payload}\n"
 
-r = requests.get("{}/{}/{}".format(url,api,query), params=payload, auth=(api_user, api_pwd))
+r = requests.get(f"{url}/{api}/{query}", params=payload, auth=(api_user, api_pwd))
 print(r.text)
 ```
