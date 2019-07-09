@@ -5,8 +5,10 @@ The POST endpoint `/api/collaborations` can be used to create a new Collaboratio
 Authorization: Bearer ${API_KEY}
 {
     "name": "new_collaboration",
+    "description": "a description of the new CO",
     "administrators": ["the@ex.org", "that@ex.org"],
-    "short_name": "new_short_name"
+    "short_name": "new_short_name",
+    "accepted_user_policy": "https://example.edu/aup.txt"
 }
 ```
 The admin of the Collaboration is one of the admins of the Organisation. The response:
