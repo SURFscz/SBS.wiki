@@ -30,3 +30,22 @@ The admin of the Collaboration is one of the admins of the Organisation. The res
     "updated_by": "ext_api"
 }
 ```
+
+## Example
+```
+─▶ curl -i -H "Content-Type: application/json" -X POST -d '{"name": "Een CO aangemaakt via de api", "administrators": ["admin@example.edu"], "short_name": "api_test" }' -H "Authorization: Bearer token_copied_from_Org_page" https://sbs.<servername>/api/collaborations
+HTTP/1.1 201 CREATED
+Date: Fri, 09 Aug 2019 07:15:43 GMT
+Server: Apache/2.4.25 (Debian)
+Content-Length: 347
+x-session-alive: true
+Set-Cookie: session=; Expires=Thu, 01-Jan-1970 00:00:00 GMT; Max-Age=0; Path=/
+Content-Security-Policy: default-src 'self'; script-src 'self'; frame-ancestors 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+X-Content-Type-Options: nosniff
+Content-Type: application/json
+Strict-Transport-Security: max-age=16000000; includeSubDomains; preload;
+
+{"accepted_user_policy":null,"access_type":null,"created_at":1565334943.0,"created_by":"ext_api","description":null,"enrollment":null,"global_urn":"org_name:api_test","id":17,"identifier":"4fbd3caa-56de-54e4-bc42-85d34c0ab18b","name":"Een CO aangemaakt via de api","organisation_id":42,"short_name":"api_test","status":"active","updated_by":"ext_api"}
+```
