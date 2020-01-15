@@ -49,3 +49,23 @@ Strict-Transport-Security: max-age=16000000; includeSubDomains; preload;
 
 {"accepted_user_policy":null,"access_type":null,"created_at":1565334943.0,"created_by":"ext_api","description":null,"enrollment":null,"global_urn":"org_name:api_test","id":17,"identifier":"4fbd3caa-56de-54e4-bc42-85d34c0ab18b","name":"Een CO aangemaakt via de api","organisation_id":42,"short_name":"api_test","status":"active","updated_by":"ext_api"}
 ```
+# Connect Service to Collaboration
+
+The POST endpoint `api/collaborations_services/connect_collaboration_service` can be used to connect an existing Service to an existing Collaboration. Use the API Key for the organisation to authenticate:
+
+```
+curl -i -H "Content-Type: application/json" -H "Authorization: Bearer ${API_KEY}" -X PUT -d '{"collaboration_id":2076, "service_entity_id":"https://cloud"}' "http://localhost:8080/api/collaborations_services/connect_collaboration_service"
+HTTP/1.0 201 CREATED
+
+{
+"collaboration_id":2076,
+"collaboration_name":"AI computing",
+"collaboration_urn":"ai_computing",
+"organisation_name":"UUC",
+"service_entity_id":
+"https://cloud",
+"service_id":4825,
+"service_name":"Cloud",
+"status":"connected"
+}
+```
