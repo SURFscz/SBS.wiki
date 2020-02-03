@@ -69,3 +69,43 @@ HTTP/1.0 201 CREATED
 "status":"connected"
 }
 ```
+# Create Service Restricted Collaboration
+
+The POST endpoint `/api/collaborations/restricted` can be used to create a new Collaboration which Services are restricted. Use an out-of-band API user:
+```
+Authorization: Basic base64-encoded(user:password)
+{
+    "name": "new_collaboration",
+    "description": "a description of the new CO",
+    "administrator": "unix username of an user",
+    "short_name": "new_short_name",
+    "accepted_user_policy": "https://example.edu/aup.txt",
+    "connected_services": ["https://cloud","https://storage","https://not_whitelisted"]
+}
+```
+The organisation of the administrator is the organisation of the Collaboration. The response:
+```
+{
+	"created_at": 1580738647.0,
+	"created_by": "sysread",
+	"global_urn": "uuc:short_org_name",
+	"identifier": "450e2ddb-05d2-407b-b8a1-27aae60d60a2",
+	"name": "new_collaboration",
+	"organisation_id": 10104,
+	"services": [{
+		"description": "SARA Cloud Service",
+		"entity_id": "https://cloud",
+		"name": "Cloud"
+	}, {
+		"description": "SURF Storage Service",
+		"entity_id": "https://storage",
+		"name": "Storage"
+	}],
+	"services_restricted": true,
+	"short_name": "short_org_name",
+	"status": "active",
+	"updated_by": "sysread"
+}
+```
+
+Only whitelisted services are actually usable for the new collaboration
