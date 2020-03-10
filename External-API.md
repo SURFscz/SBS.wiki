@@ -83,7 +83,9 @@ Authorization: Basic base64-encoded(user:password)
     "connected_services": ["https://cloud", "https://storage", "https://not_whitelisted"]
 }
 ```
-The schac_home_organisation of the administrator determines the organisation of the Collaboration. The response:
+The schac_home_organisation of the administrator determines the organisation of the Collaboration; if no schac_home_organisation is found, SBS falls back to the default Organization for restricted COs as defined in `config.yml`. 
+
+The response:
 ```
 {
 	"created_at": 1580738647.0,
