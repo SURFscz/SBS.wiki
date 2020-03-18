@@ -1,6 +1,6 @@
 # Create Collaboration
 
-The POST endpoint `/api/collaborations` can be used to create a new Collaboration. Use the API Key for the organisation to authenticate:
+The POST endpoint `/api/collaborations/v1` can be used to create a new Collaboration. Use the API Key for the organisation to authenticate:
 ```
 Authorization: Bearer ${API_KEY}
 {
@@ -33,7 +33,7 @@ The admin of the Collaboration is one of the admins of the Organisation. The res
 
 ## Example
 ```
-─▶ curl -i -H "Content-Type: application/json" -X POST -d '{"name": "Een CO aangemaakt via de api", "administrators": ["admin@example.edu"], "short_name": "api_test" }' -H "Authorization: Bearer token_copied_from_Org_page" https://sbs.<servername>/api/collaborations
+─▶ curl -i -H "Content-Type: application/json" -X POST -d '{"name": "Een CO aangemaakt via de api", "administrators": ["admin@example.edu"], "short_name": "api_test" }' -H "Authorization: Bearer token_copied_from_Org_page" https://sbs.<servername>/api/collaborations/v1
 HTTP/1.1 201 CREATED
 Date: Fri, 09 Aug 2019 07:15:43 GMT
 Server: Apache/2.4.25 (Debian)
@@ -51,10 +51,10 @@ Strict-Transport-Security: max-age=16000000; includeSubDomains; preload;
 ```
 # Connect Service to Collaboration
 
-The POST endpoint `api/collaborations_services/connect_collaboration_service` can be used to connect an existing Service to an existing Collaboration. Use the API Key for the organisation to authenticate:
+The POST endpoint `api/collaborations_services/v1/connect_collaboration_service` can be used to connect an existing Service to an existing Collaboration. Use the API Key for the organisation to authenticate:
 
 ```
-curl -i -H "Content-Type: application/json" -H "Authorization: Bearer ${API_KEY}" -X PUT -d '{"collaboration_id":2076, "service_entity_id":"https://cloud"}' "http://localhost:8080/api/collaborations_services/connect_collaboration_service"
+curl -i -H "Content-Type: application/json" -H "Authorization: Bearer ${API_KEY}" -X PUT -d '{"collaboration_id":2076, "service_entity_id":"https://cloud"}' "http://localhost:8080/api/collaborations_services/v1/connect_collaboration_service"
 HTTP/1.0 201 CREATED
 
 {
@@ -71,7 +71,7 @@ HTTP/1.0 201 CREATED
 ```
 # Create Service Restricted Collaboration
 
-The POST endpoint `/api/collaborations/restricted` can be used to create a new Collaboration which Services are restricted. Authorise with an out-of-band received API user / password:
+The POST endpoint `/api/collaborations/v1/restricted` can be used to create a new Collaboration which Services are restricted. Authorise with an out-of-band received API user / password:
 ```
 Authorization: Basic base64-encoded(user:password)
 {
@@ -116,7 +116,7 @@ Only whitelisted services are actually linked to the new collaboration.
 ```
 ─▶curl -i -u sysread:secret  -H "Content-Type: application/json" -X POST -d \
 > '{"name": "new_collaboration", "administrator": "harry", "short_name": "short_org_name", "connected_services": ["https://network","https://wiki","https://storage","https://cloud"]}' \
->  "http://localhost:8080/api/collaborations/restricted" 
+>  "http://localhost:8080/api/collaborations/v1/restricted" 
 HTTP/1.0 201 CREATED
 Content-Type: application/json
 Content-Length: 1155
