@@ -4,6 +4,6 @@ The URL can be copied on the detail page of a Service from the attribute 'Servic
 
 Logic in the backend endpoint:
 
-If the user is an admin, then directly connect the service to the chosen collaboration
-If the user is a member, send a mail to the admin(s) of the collaboration to add the service
-If the user is an admin, but the service can not be connected automatically, send a mail to the service admin
+* If the user is an admin, then directly connect the service to the chosen collaboration(s)
+* If the user is a member, send a mail to the admin(s) of the collaboration(s) to add the service
+* If the user is an admin, but the service can not be connected automatically, send a mail to the service admin
