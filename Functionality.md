@@ -84,9 +84,10 @@ Collaboration members and regular users - e.g. those who can not create collabor
 A user can use services that are linked to his / her account. A service is linked to an account if:
 * The service is configured to be made available for a collaboration the user is a member of
 * The service is configured to be made available for a organisation the user is a member of
-* The service is configured to be made available for a organisation and the the user is a member of one or more of the collaborations in that organisation
-When an user tries to access a service then the API of SBS is called to get all attributes of an user. Attributes are only returned if the user
-is not suspended and the service is made available to the user.
+* The service is configured to be made available for a organisation and the user is a member of one or more of the collaborations in that organisation
+
+When a user tries to access a service then the API of SBS is called to get all attributes of a user. User attributes are only returned if the user
+is not suspended and the service is made available to the user. Part of the user attributes are all collaboration and group memberships.
 
 ### Groups
 
