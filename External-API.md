@@ -177,3 +177,14 @@ Date: Mon, 03 Feb 2020 15:43:23 GMT
 	"updated_by": "sysread"
 }
 ```
+# Invite Collaboration members
+
+The PUT endpoint `/api/invitations/v1/collaboration_invites` can be used to invite members to an existing Collaboration. 
+Use the API Key for the organisation to authenticate:
+```
+curl -i -H "Content-Type: application/json" -H "Authorization: Bearer kSOZTmFQuv_rLP5hAOmXwuKO0XGrdq6Fex6qGQ7Igiw" -X PUT -d '{"collaboration_id":14878, "invites":["john@e.com", "mary@d.com", "invalid_email"]}' "http://localhost:8080/api/invitations/v1/collaboration_invites"
+HTTP/1.0 201 CREATED
+["john@e.com","mary@d.com"]
+```
+The result is a list of emails where an invitation is send to. Optionally a `message` can be included in the PUT body that will be part of the invitation email. 
+The intended role of the invitees is `member`.

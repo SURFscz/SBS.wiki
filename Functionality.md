@@ -18,8 +18,8 @@ responsibilities of the platform admin are:
 * Create organisations and invite organisation administrators
 * Create services
 
-When a platform admin creates a service the following properties of a service determine who is allowed to make a servic
-e available for a collaboration (or organisation):
+When a platform admin creates a service the following properties of a service determine who is allowed to make a service 
+available for a collaboration (or organisation):
 
 * Automatic connection allowed?
     * If this is `True` then the service can be be made available to every collaboration (or organisation) if there are - see next bullet - no organisational limitations
@@ -67,7 +67,7 @@ see the other members of a collaboration. This has been forbidden explicitly and
 
 Everyone in the application can request to join a collaboration. If a collaboration is configured to _Disable Join request
 for this collaboration_ then this is not allowed. Also everyone can request new a collaboration if the schac home identifier of
-the IdP used to login matches the schac home of the organisation. 
+the IdP used to login matches the unique schac home of an organisation. 
 
 Also each user can add a ssh key to his / her profile.
 
@@ -82,6 +82,7 @@ Collaboration members and regular users - e.g. those who can not create collabor
 ### Services
 
 A user can use services that are linked to his / her account. A service is linked to an account if:
+
 * The service is configured to be made available for a collaboration the user is a member of
 * The service is configured to be made available for a organisation the user is a member of
 * The service is configured to be made available for a organisation and the user is a member of one or more of the collaborations in that organisation
