@@ -3,7 +3,7 @@ SBS provides a simple endpoint for SAML proxies (and other components) to reques
 
 Call the GET endpoint `/api/users/attributes`. The call takes two parameters:
 * `uid`: the user identifier
-* `service_entity_id`: the entityid of the service
+* `service_id`: the entityid of the service
 
 ## Example response
 ```
