@@ -4,7 +4,7 @@ If a user needs to show his / hers second factor, then eduTeams proxy does a red
 ```
 https://sbs.sram.surf.nl/api/mfa/sfo?access_token=<base64 encoded signed JTW>
 ```
-The query parameter access_token is a signed JWT with the following information:
+The query parameter `access_token` is a signed JWT with the following information:
 ```
 {
 'sub': '<user_identifier>@sram.eduteams.org', 
@@ -16,7 +16,7 @@ The query parameter access_token is a signed JWT with the following information:
 'aud': ['<SRAM client_id>']
 }
 ```
-The access_token is signed with one of the public keys of https://proxy.acc.sram.eduteams.org/OIDC/jwks.
+The access_token is signed with one of the public keys of https://proxy.acc.sram.eduteams.org/OIDC/jwks.  Note that currently only RS256-signature are supported.
 
 The SBS server redirects to the SBS UI to register / verify the second factor and after successful verification the user is redirected to a configured endpoint in the eduteams domain
 ```
