@@ -1,7 +1,6 @@
 # Authorization
 SBS provides a simple endpoint for SAML proxies (and other components) to request the attributes/claims for a user/service combination.  Specifically, for a specific user, it will return all user attributes (memberships etc) for all its COs to which the specified Service has access.
 
-SBS offers an additional endpoint to retrieve the user attributes:
 Call the POST endpoint `/api/users/proxy_authz`. The HTTP body requires the following data:
 ```
 {
@@ -51,8 +50,9 @@ SERVICE_UNKNOWN = 3
 SERVICE_NOT_CONNECTED = 4
 COLLABORATION_NOT_ACTIVE = 5
 MEMBERSHIP_NOT_ACTIVE = 6
+```
 
-```# Attributes (deprecated)
+# Attributes (deprecated)
 SBS provides a simple endpoint for SAML proxies (and other components) to request the attributes/claims for a user/service combination.  Specifically, for a specific user, it will return all user attributes (memberships etc) for all its COs to which the specified Service has access.
 
 Call the GET endpoint `/api/users/attributes`. The call takes two parameters:
