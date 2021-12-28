@@ -69,22 +69,20 @@ If the service does not allow automatic collaboration connections, then a servic
 # Invite Collaboration members
 
 The PUT endpoint `/api/invitations/v1/collaboration_invites` can be used to invite members to an existing Collaboration. 
-Use the API Key for the organisation to authenticate:
-```
-The required attributes are: `name`, `description`, `short_name`, `disable_join_requests`, `disclose_member_information`, `disclose_email_information`, `administrators`. 
+Use the API Key for the organisation to authenticate. The required attributes are: `short_name` and `invites`. 
 ```
 Authorization: Bearer ${API_KEY}
 {
     "short_name": "coll_short_name",
     "intended_role": "member|admin",
-    "message": "Please join...",
+    "message": "Optional message included in the invitation...",
     "expiration_date" : 1644015600,
     "invitation_expiration_date" : 1644015600,
     "invites":["john@e.com", "mary@d.com", "invalid_email"]
 }
 ```
-The `intended_role` is either admin or member and determines the role of the user once the invitation is accepted.
-```
+The `intended_role` is either admin or member and determines the role of the user once the invitation is accepted. It defaults to member. The `expiration_date` determines the expiration date of the collaboration membership once the invitation is accepted. The invitation_expiration_date determines de expiration date of the invitation. It defaults to 14 days.
+
 The result returns all invitations send:
 ```
   "invitations": [
