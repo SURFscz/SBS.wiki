@@ -71,9 +71,31 @@ If the service does not allow automatic collaboration connections, then a servic
 The PUT endpoint `/api/invitations/v1/collaboration_invites` can be used to invite members to an existing Collaboration. 
 Use the API Key for the organisation to authenticate:
 ```
-curl -i -H "Content-Type: application/json" -H "Authorization: Bearer ${API_KEY}" -X PUT -d '{"collaboration_id":14878, "invites":["john@e.com", "mary@d.com", "invalid_email"]}' "http://localhost:8080/api/invitations/v1/collaboration_invites"
-HTTP/1.0 201 CREATED
-["john@e.com","mary@d.com"]
+The required attributes are: `name`, `description`, `short_name`, `disable_join_requests`, `disclose_member_information`, `disclose_email_information`, `administrators`. 
 ```
-The result is a list of emails where an invitation is send too. Optionally a `message` can be included in the PUT body that will be part of the invitation email. 
-The intended role of the invitees is `member`.
+Authorization: Bearer ${API_KEY}
+{
+    "short_name": "coll_short_name",
+    "intended_role": "member|admin",
+    "message": "Please join...",
+    "expiration_date" : 1644015600,
+    "invitation_expiration_date" : 1644015600,
+    "invites":["john@e.com", "mary@d.com", "invalid_email"]
+}
+```
+The `intended_role` is either admin or member and determines the role of the user once the invitation is accepted.
+```
+The result returns all invitations send:
+```
+  "invitations": [
+    { 
+      "email": "john@example.com", 
+      "intended_role": "admin",
+      "membership_expires": "2022-12-24",
+      "invitation_expires": "2021-11-31",
+      "status": "invited"
+      "invitation_id": "26d04b61-7540-44c4-9060-0927973f1156"
+    }, { ... } 
+  ]
+}
+```
