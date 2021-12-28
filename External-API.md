@@ -76,22 +76,20 @@ Authorization: Bearer ${API_KEY}
     "short_name": "coll_short_name",
     "intended_role": "member|admin",
     "message": "Optional message included in the invitation...",
-    "expiration_date" : 1644015600,
-    "invitation_expiration_date" : 1644015600,
+    "membership_expiry_date" : 1644015600,
+    "invitation_expiry_date" : 1644015600,
     "invites":["john@e.com", "mary@d.com", "invalid_email"]
 }
 ```
-The `intended_role` is either admin or member and determines the role of the user once the invitation is accepted. It defaults to member. The `expiration_date` determines the expiration date of the collaboration membership once the invitation is accepted. The invitation_expiration_date determines de expiration date of the invitation. It defaults to 14 days.
+The `intended_role` is either admin or member and determines the role of the user once the invitation is accepted. It defaults to `member`. The optional `membership_expiry_date` determines the expiration date of the collaboration membership once the invitation is accepted. The optional `invitation_expiration_date` determines de expiration date of the invitation. It defaults to 14 days.
 
 The result returns all invitations send. The `invitation_id` can be used to request the status of an `invitation`.
 ```
   "invitations": [
     { 
       "email": "john@example.com", 
-      "intended_role": "admin",
-      "membership_expires": "2022-12-24",
-      "invitation_expires": "2021-11-31",
-      "status": "invited"
+      "invitation_expiry_date": 1644015600,
+      "status": "open"
       "invitation_id": "26d04b61-7540-44c4-9060-0927973f1156"
     }, { ... } 
   ]
