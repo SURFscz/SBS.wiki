@@ -7,48 +7,44 @@ Authorization: Bearer ${API_KEY}
     "name": "new_collaboration",
     "description": "a description of the new CO",
     "administrators": ["the@ex.org", "that@ex.org"],
+    "message": "Please join...",
     "short_name": "new_short_name",
-    "accepted_user_policy": "https://example.edu/aup.txt"
+    "expiration_date" : 1644015600,
+    "logo": "/9j/4AAQSkZJRgABA...",
+    "website_url": "https://web.nl",
+    "disable_join_requests": true,
+    "disclose_email_information": true,
+    "disclose_member_information": true,
+
 }
 ```
-The admin of the Collaboration is one of the admins of the Organisation. The response:
+The optional `logo` is the base64 encoded binary image. The `expiration_date` is the UNIX epoch divided by 1000. The admin of the Collaboration is one of the admins of the Organisation. The response:
 ```
 {
-    "accepted_user_policy": null,
-    "access_type": null,
-    "created_at": 1560842558.0,
-    "created_by": "ext_api",
-    "description": null,
-    "enrollment": null,
+    "collaboration_memberships_count": 0,
+    "created_at": 1640681285.0,
+    "created_by": "urn:harry",
+    "description": "Description",
+    "disable_join_requests": true,
+    "disclose_email_information": true,
+    "disclose_member_information": true,
+    "expiry_date": 1644015600.0,
     "global_urn": "uuc:new_short_name",
-    "id": 4447,
-    "identifier": "8d43c1e8-b3da-4466-a343-e39bbd5f4e13",
+    "id": 5558,
+    "identifier": "1c810012-b89b-4541-9336-19fab8951f3a",
+    "invitations_count": 1,
+    "last_activity_date": 1640681285.0,
+    "logo": "http://localhost:8080/api/images/collaborations/df49667f-769f-432d-95b6-ea310f0eec1d",
     "name": "new_collaboration",
-    "organisation_id": 4441,
+    "organisation_id": 4072,
     "short_name": "new_short_name",
-    "status": null,
-    "updated_by": "ext_api"
+    "status": "active",
+    "updated_by": "urn:harry",
+    "uuid4": "df49667f-769f-432d-95b6-ea310f0eec1d",
+    "website_url": "https://web.nl"
 }
 ```
 
-## Example
-```
-─▶ curl -i -H "Content-Type: application/json" -X POST -d '{"name": "Een CO aangemaakt via de api", "administrators": ["admin@example.edu"], "short_name": "api_test" }' -H "Authorization: Bearer token_copied_from_Org_page" https://sbs.<servername>/api/collaborations/v1
-HTTP/1.1 201 CREATED
-Date: Fri, 09 Aug 2019 07:15:43 GMT
-Server: Apache/2.4.25 (Debian)
-Content-Length: 347
-x-session-alive: true
-Set-Cookie: session=; Expires=Thu, 01-Jan-1970 00:00:00 GMT; Max-Age=0; Path=/
-Content-Security-Policy: default-src 'self'; script-src 'self'; frame-ancestors 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
-X-Frame-Options: DENY
-Referrer-Policy: same-origin
-X-Content-Type-Options: nosniff
-Content-Type: application/json
-Strict-Transport-Security: max-age=16000000; includeSubDomains; preload;
-
-{"accepted_user_policy":null,"access_type":null,"created_at":1565334943.0,"created_by":"ext_api","description":null,"enrollment":null,"global_urn":"org_name:api_test","id":17,"identifier":"4fbd3caa-56de-54e4-bc42-85d34c0ab18b","name":"Een CO aangemaakt via de api","organisation_id":42,"short_name":"api_test","status":"active","updated_by":"ext_api"}
-```
 # Connect Service to Collaboration
 
 The POST endpoint `api/collaborations_services/v1/connect_collaboration_service` can be used to connect an existing Service to an existing Collaboration. Use the API Key for the organisation to authenticate:
