@@ -50,19 +50,18 @@ The optional `logo` is the base64 encoded binary image. The `expiration_date` is
 The POST endpoint `api/collaborations_services/v1/connect_collaboration_service` can be used to connect an existing Service to an existing Collaboration. Use the API Key for the organisation to authenticate:
 
 ```
-curl -i -H "Content-Type: application/json" -H "Authorization: Bearer ${API_KEY}" -X PUT -d '{"collaboration_id":2076, "service_entity_id":"https://cloud"}' "http://localhost:8080/api/collaborations_services/v1/connect_collaboration_service"
+curl -i -H "Content-Type: application/json" -H "Authorization: Bearer ${API_KEY}" -X PUT -d '{"short_name":"coll_short_name", "service_entity_id":"https://wiki"}' "http://localhost:8080/api/collaborations_services/v1/connect_collaboration_service"
 HTTP/1.0 201 CREATED
 
 {
-"collaboration_id":2076,
-"collaboration_name":"AI computing",
-"collaboration_urn":"ai_computing",
-"organisation_name":"UUC",
-"service_entity_id":
-"https://cloud",
-"service_id":4825,
-"service_name":"Cloud",
-"status":"connected"
+  "status": "connected/pending/failed",
+  "collaboration": {
+    "organisation_short_name": "some_org",
+    "short_name": "coll_short_name",
+   }
+  "service": {
+    "entity_id": "http://wiki",
+  }
 }
 ```
 # Create Service Restricted Collaboration
