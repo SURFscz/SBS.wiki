@@ -83,7 +83,7 @@ Authorization: Bearer ${API_KEY}
 ```
 The `intended_role` is either admin or member and determines the role of the user once the invitation is accepted. It defaults to member. The `expiration_date` determines the expiration date of the collaboration membership once the invitation is accepted. The invitation_expiration_date determines de expiration date of the invitation. It defaults to 14 days.
 
-The result returns all invitations send:
+The result returns all invitations send. The `invitation_id` can be used to request the status of an `invitation`.
 ```
   "invitations": [
     { 
