@@ -1,6 +1,6 @@
 # Create Collaboration
 
-The POST endpoint `/api/collaborations/v1` can be used to create a new Collaboration. Use the API Key for the organisation to authenticate:
+The POST endpoint `/api/collaborations/v1` can be used to create a new Collaboration. Use the API Key for the organisation to authenticate. The required attributes are: `name`, `description`, `short_name`, `disable_join_requests`, `disclose_member_information`, `disclose_email_information`, `administrators`. 
 ```
 Authorization: Bearer ${API_KEY}
 {
@@ -71,9 +71,9 @@ If the service does not allow automatic collaboration connections, then a servic
 The PUT endpoint `/api/invitations/v1/collaboration_invites` can be used to invite members to an existing Collaboration. 
 Use the API Key for the organisation to authenticate:
 ```
-curl -i -H "Content-Type: application/json" -H "Authorization: Bearer kSOZTmFQuv_rLP5hAOmXwuKO0XGrdq6Fex6qGQ7Igiw" -X PUT -d '{"collaboration_id":14878, "invites":["john@e.com", "mary@d.com", "invalid_email"]}' "http://localhost:8080/api/invitations/v1/collaboration_invites"
+curl -i -H "Content-Type: application/json" -H "Authorization: Bearer ${API_KEY}" -X PUT -d '{"collaboration_id":14878, "invites":["john@e.com", "mary@d.com", "invalid_email"]}' "http://localhost:8080/api/invitations/v1/collaboration_invites"
 HTTP/1.0 201 CREATED
 ["john@e.com","mary@d.com"]
 ```
-The result is a list of emails where an invitation is send to. Optionally a `message` can be included in the PUT body that will be part of the invitation email. 
+The result is a list of emails where an invitation is send too. Optionally a `message` can be included in the PUT body that will be part of the invitation email. 
 The intended role of the invitees is `member`.
