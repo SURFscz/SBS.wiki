@@ -9,13 +9,12 @@ Authorization: Bearer ${API_KEY}
     "administrators": ["the@ex.org", "that@ex.org"],
     "message": "Please join...",
     "short_name": "new_short_name",
-    "expiration_date" : 1644015600,
+    "expiry_date" : 1644015600,
     "logo": "/9j/4AAQSkZJRgABA...",
     "website_url": "https://web.nl",
     "disable_join_requests": true,
     "disclose_email_information": true,
-    "disclose_member_information": true,
-
+    "disclose_member_information": true
 }
 ```
 The optional `logo` is the base64 encoded binary image. The `expiration_date` is the UNIX epoch divided by 1000. The admin of the Collaboration is one of the admins of the Organisation. The response:
