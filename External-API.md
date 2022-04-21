@@ -46,7 +46,17 @@ The optional `logo` is the base64 encoded binary image. The `expiration_date` is
 
 # Connect Service to Collaboration
 
-The POST endpoint `api/collaborations_services/v1/connect_collaboration_service` can be used to connect an existing Service to an existing Collaboration. Use the API Key for the organisation to authenticate:
+The PUT endpoint `api/collaborations_services/v1/connect_collaboration_service` can be used to connect an existing Service to an existing Collaboration. 
+
+Example input:
+```
+{
+  "short_name": "coll_short_name",
+  "service_entity_id": "https://wiki"
+}
+```
+
+Use the API Key for the organisation to authenticate:
 
 ```
 curl -i -H "Content-Type: application/json" -H "Authorization: Bearer ${API_KEY}" -X PUT -d '{"short_name":"coll_short_name", "service_entity_id":"https://wiki"}' "http://localhost:8080/api/collaborations_services/v1/connect_collaboration_service"
