@@ -56,10 +56,10 @@ HTTP/1.0 201 CREATED
   "status": "connected|pending",
   "collaboration": {
     "organisation_short_name": "some_org",
-    "short_name": "coll_short_name",
-   }
+    "short_name": "coll_short_name"
+   },
   "service": {
-    "entity_id": "http://wiki",
+    "entity_id": "http://wiki"
   }
 }
 ```
