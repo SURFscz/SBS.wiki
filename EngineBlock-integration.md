@@ -2,7 +2,7 @@ EB will only interact with SRAM if the SP is a SRAM-Service. SRAM-services are a
 
 EB will interact with SRAM after the _aggregation of additional attributes_ and before the _Policy Decision Point is consulted_. See https://github.com/OpenConext/OpenConext-engineblock/blob/main/library/EngineBlock/Corto/Filter/Input.php#L92
 
-The call from EB to SRAM is a basic authentication secured backend call (e.g. server to server). If the answer from SRAM is an `interrupt`, then EB will redirect to the specified `redirect_url` with a base64 encoded XML document in the `signed_user` query parameter containing the `uid` of the user. The document needs to be signed in order for SRAM to verify and trust the XML content. 
+The call from EB to SRAM is a basic authentication secured backend call (e.g. server to server). If the answer from SRAM is an `interrupt`, then EB will redirect to the specified `redirect_url` with a base64 encoded XML document in the `signed_user` form parameter containing the `uid` of the user. The document needs to be signed in order for SRAM to verify and trust the XML content. 
 
 ```mermaid
 sequenceDiagram
@@ -34,7 +34,7 @@ sequenceDiagram
     Note left of SRAM: Interrupt / unauthorised reason?
     SRAM->>EngineBlock: Result: authorised / interrupt / unauthorised
     Note left of SRAM: Extra user attributes returned
-    EngineBlock->>SRAM: Redirect to redirect_url if not authorised
+    EngineBlock->>SRAM: POST redirect to redirect_url if not authorised
     Note right of EngineBlock: Signed XML with user_id
     SRAM->>SRAM: agree AUP / perform 2MFA
     SRAM->>EngineBlock: Redirect back to EB continue_url
@@ -81,7 +81,7 @@ The results from SRAM to EB:
 ```
 The `attributes` are only included if the result equals `authorized`.
 
-EB will redirect the user to the `redirect_url` with two additional query params: `signed_user` and `continue_url`. The `signed_user` parameter is a signed base64 encoded XML document containing the user_id of the user (also used in the first POST from EB to SRAM:
+EB will redirect the user to the `redirect_url` with two form params: `signed_user` and `continue_url`. The `signed_user` parameter is a signed base64 encoded XML document containing the user_id of the user (equal to the user_id in the first POST from EB to SRAM):
 ```
 <User user_id="6f5e346b55f6b732930591ab88859773ef48e3ba@acc.sram.eduteams.org">
     <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
