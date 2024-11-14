@@ -2,7 +2,7 @@ EB will only interact with SRAM if the SP is a SRAM-Service. SRAM-services are a
 
 EB will interact with SRAM after the _aggregation of additional attributes_ and before the _Policy Decision Point is consulted_. See https://github.com/OpenConext/OpenConext-engineblock/blob/main/library/EngineBlock/Corto/Filter/Input.php#L92
 
-The call from EB to SRAM is a basic authentication secured backend call (e.g. server to server). If the answer from SRAM is an `interrupt`, then EB will redirect to the specified `redirect_url` with a base64 encoded XML document in the `signed_user` form parameter containing the `uid` of the user. The document needs to be signed in order for SRAM to verify and trust the XML content. 
+The call from EB to SRAM is a basic authentication secured backend call (e.g. server to server). If the answer from SRAM is an `interrupt`, then EB will redirect to the specified `redirect_url` with a base64 encoded XML document in the `signed_user` form parameter containing the `uid` of the user and the service identifier. The document needs to be signed in order for SRAM to verify and trust the XML content. 
 
 ```mermaid
 sequenceDiagram
@@ -81,9 +81,9 @@ The results from SRAM to EB:
 ```
 The `attributes` are only included if the result equals `authorized`.
 
-EB will redirect the user to the `redirect_url` with two form params: `signed_user` and `continue_url`. The `signed_user` parameter is a signed base64 encoded XML document containing the user_id of the user (equal to the user_id in the first POST from EB to SRAM):
+EB will redirect the user to the `redirect_url` with two form params: `signed_user` and `continue_url`. The `signed_user` parameter is a signed base64 encoded XML document containing the userId of the user (equal to the user_id in the first POST from EB to SRAM) and the service entity_id:
 ```
-<User user_id="6f5e346b55f6b732930591ab88859773ef48e3ba@acc.sram.eduteams.org">
+<User userId="6f5e346b55f6b732930591ab88859773ef48e3ba@acc.sram.eduteams.org" serviceId="https://entity.service">
     <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
         <ds:SignedInfo>
             <ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/>
