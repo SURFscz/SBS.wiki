@@ -113,3 +113,6 @@ EB will redirect the user to the `redirect_url` with two form params: `signed_us
 SRAM will use the configured URL of the public signing key of EB to verify the document. SRAM will not redirect the user back for authentication, but will lookup the user and perform transparant authentication by placing the user in the session.
 
 The `continue_url` is the URL where SRAM will redirect the user back when the user has agreed with AUP's or performed 2FA.
+
+## Interrupt calls alternative
+![image](https://github.com/user-attachments/assets/26bdf053-c118-4c6b-aeea-ac249e58f992)
