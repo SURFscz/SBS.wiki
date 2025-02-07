@@ -115,4 +115,4 @@ SRAM will use the configured URL of the public signing key of EB to verify the d
 The `continue_url` is the URL where SRAM will redirect the user back when the user has agreed with AUP's or performed 2FA.
 
 ## Interrupt calls alternative
-![image](https://github.com/user-attachments/assets/ef152cd7-f600-41ff-84fe-d775355bee53)
+![image](https://github.com/user-attachments/assets/d39d9792-4016-4e8f-8e27-7026de61d983)
