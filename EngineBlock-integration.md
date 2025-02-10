@@ -87,6 +87,7 @@ The `continue_url` is the URL where SRAM will redirect the user back when the us
 
 ## Interrupt calls alternative
 ```mermaid
+%%{init: {'theme':'forest'}}%%
 sequenceDiagram
     actor user as user User
     participant app as Application
