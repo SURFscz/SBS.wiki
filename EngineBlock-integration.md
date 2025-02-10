@@ -113,7 +113,7 @@ sequenceDiagram
         sbsfe ->> sbsfe: tasks
         note right of sbsfe:  mfa<br/>aup's
         sbsfe ->> eb: /{continue_url}
-        eb -->> sbsbe: /entitlements<br/>nonce
+        eb -->> sbsbe: /attributes<br/>nonce
         nonces -->> sbsbe: uid, service_id
         sbsbe ->> sbsbe: CO's
         note right of sbsbe: uid/service_id<br/>CO membership
