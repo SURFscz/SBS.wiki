@@ -86,4 +86,39 @@ The `attributes` are only included if the result equals `authorized`.**
 The `continue_url` is the URL where SRAM will redirect the user back when the user has agreed with AUP's or performed 2FA.
 
 ## Interrupt calls alternative
-![image](https://github.com/user-attachments/assets/d39d9792-4016-4e8f-8e27-7026de61d983)
+```mermaid
+sequenceDiagram
+    actor user as user User
+    participant app as Application
+    participant eb as Engineblock
+    participant sbsbe as SBS<br/>Backend
+    participant sbsfe as SBS<br/>Frontend
+    participant nonces as SBS<br/>nonces
+
+    user ->> app: Visits
+    app ->> eb: Authn request
+    eb ->> eb: filters
+    eb -->> sbsbe: /authz<br/>uid, continue_url<br/>service_id, issuer_id
+    sbsbe ->> sbsbe: checks
+    note right of sbsbe: skip or<br/>interrupt?
+    alt skip
+        sbsbe --> eb: skip, attributes
+        eb ->> eb: StepUp<br/>Consent
+    else interrupt
+        sbsbe -->> nonces: uid, continue_url<br/>service_id, issuer_id
+        sbsbe -->> eb: interrupt, nonce
+        eb ->> sbsfe: /interrupt<br/>nonce
+        nonces -->> sbsfe: uid, continue_url<br/>service_id, issuer_id
+        sbsfe ->> sbsfe: tasks
+        note right of sbsfe:  mfa<br/>aup's
+        sbsfe ->> eb: /{continue_url}
+        eb -->> sbsbe: /entitlements<br/>nonce
+        nonces -->> sbsbe: uid, service_id
+        sbsbe ->> sbsbe: CO's
+        note right of sbsbe: uid/service_id<br/>CO membership
+        sbsbe -->> eb: attributes
+        eb ->> eb: StepUp<br/>Consent
+    end
+    eb ->> app: Authn response
+    app ->> user: Return
+```
