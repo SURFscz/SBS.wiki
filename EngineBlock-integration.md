@@ -63,15 +63,15 @@ The backchannel POST from EB to SRAM with JSON payload:
 }
 ```
 The results from SRAM to EB:
-```
+```json
 {
 "status": {
     "result": "authorized / interrupt / unauthorized",
     "redirect_url": "https://test.sram.surf.nl/interrupt?key=value",
     "error_status": "1 / 2 3 / 4 / 97 / 98 / 99 / 100 / 101",
     "info": "USER_UNKNOWN / USER_IS_SUSPENDED / SERVICE_UNKNOWN / SERVICE_NOT_CONNECTED / NEW_FREE_RIDE_USER / MISSING_ATTRIBUTES / AUP_NOT_AGREED / SERVICE_AUP_NOT_AGREED / SECOND_FA_REQUIRED"
-  }
-"attributes": {
+  },
+  "attributes": {
     "eduPersonEntitlement": ["user_aff1@test.sram.surf.nl", "user_aff2@test.sram.surf.nl"],
     "eduPersonPrincipalName": ["test_user@test.sram.surf.nl"],
     "uid": ["test_user"],
