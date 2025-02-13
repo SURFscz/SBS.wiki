@@ -1,3 +1,13 @@
+Most up to dat flow is described here: https://github.com/OpenConext/OpenConext-engineblock/issues/1804
+
+Sequence diagram 
+![Image](https://github.com/user-attachments/assets/a7a604b1-f927-41f0-8dd9-93c9dfc6d5a3)
+
+Source is available at https://editor.plantuml.com/uml/xLR9Rjim4BthAmOEK2I6dToDR4hR50MQnh2Hd0m4b3Is2DEaIWwJEaN_lKDAbkKqIu5UUgWkfZWBtvjv8_hSaR3aLoeHdepsgmnjKie2OMuCPUPxGf8KmaUza1epPVBbqVHY2b8JBgmWYJDzNK4cd7HmBpHyDJf7buYSZ8NUZKFR0-70yo91pSdMq4khIicSWusEHb5LhQrpKBHXbkH6apKAUdpmJ5-8V8cwY4QNkGpRq6Y-jEpTiSynAGG91eYDXuu8exrU9ab01yFJ06G4jz99OWPL5ROm6q7ggTHWyPj7HmbcctsfAqymbuhGkfdUlnTAyc4uuCHsnI-FlFnSZ8VfrG0E3myF4cq8mSf5IP00FxTDHAgKUS3YlT4Qyr2NdToW4GiW0nd2oXHoBh68uTD9UZL4BJB5zkcOAwaUn3hyS3eGEPDpN9u2mhd9mXfVxNqogW0vZx5tpFjUvXYJ1LvCBDPq1Ft-4IkYVEptOQP3VUvaCO36FwndMZhdc_tG8gaztdchOhAO1RRfyXBpfOkcRGtYQtXOErHY54cDlQPR4u3MZRUePDy6nLaDUqCll0X5DS6zB-602-Ln6zvWQffdqNb59u6aiTofm4WGMPbvGjS6FUtOvebO6SisViTiaRpLi4t8ysJhATYux017nVhS6qkzV0PkBTCH-AUb7a2jVUx1wop3k5hhAmfjswpRPlq9JxR3_Xhfu0t6RVRNU4xm3RoSmbZ6kkB-YmMsZUR-HZr7ANScqR1yxEuyicptnn_60qWduuEEgoEiEFQ5OK1uzuH27Hc_92CuQcrdIroV73lCcVVfHl9pXEFXyEL-pVHkl-gGRNeIxkKXkRfCstLwCzvA52d_VH8Ozl6mXVsZY-9dyd_U_urv_wivU7OG-0PnhB7EphMdpbJ4Qus5qRtMN1M2wakGJU4sFkVS_AVW5m00
+
+
+
+# OLD
 EB will only interact with SRAM if the SP is a SRAM-Service. SRAM-services are a different type of entity in Manage and will be included in the push to EB by Manage.
 
 EB will interact with SRAM after the _aggregation of additional attributes_ and before the _Policy Decision Point is consulted_. See https://github.com/OpenConext/OpenConext-engineblock/blob/main/library/EngineBlock/Corto/Filter/Input.php#L92
